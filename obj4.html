@@ -23,6 +23,7 @@
             --highlight-obj: #ffeb3b; /* Yellow */
             --highlight-hw: #00bcd4;  /* Cyan */
             --highlight-lang: #4caf50; /* Green */
+            --logo-opacity: 0.35;      /* controlled by the hidden slider */
         }
 
         html {
@@ -51,11 +52,11 @@
             left: 0; 
             width: 100vw; 
             height: 100vh;
-            background-image: url('image_573374.png');
+            background-image: url('https://mr-chen-k12.github.io/school/murphy-logo.jpg');
             background-repeat: no-repeat;
             background-position: 85% center; 
             background-size: 50%; 
-            opacity: 0.35; 
+            opacity: var(--logo-opacity); 
             z-index: -1;
             pointer-events: none;
         }
@@ -173,6 +174,26 @@
             width: 120px;
             cursor: pointer;
         }
+
+        .config-panel .control + .control {
+            margin-top: 18px;
+        }
+
+        .config-panel .value {
+            display: block;
+            margin-top: 4px;
+            font-size: 14px;
+            font-family: sans-serif;
+            opacity: 0.8;
+        }
+
+        /* Today's agenda line gets a soft highlight */
+        li.today {
+            background: rgba(255, 235, 59, 0.45);
+            border-left: 6px solid #f9a825;
+            border-radius: 4px;
+            padding: 0.2rem 0.4rem;
+        }
          
         .loading-text {
             text-align: center;
@@ -185,8 +206,16 @@
 
     <div class="config-zone">
         <div class="config-panel">
-            <label for="font-slider">⚙️ Font Size</label>
-            <input type="range" id="font-slider" min="10" max="50" value="22" step="1">
+            <div class="control">
+                <label for="font-slider">⚙️ Font Size</label>
+                <input type="range" id="font-slider" min="10" max="50" value="22" step="1">
+                <span class="value" id="font-value">22px</span>
+            </div>
+            <div class="control">
+                <label for="logo-slider">🖼️ Logo Opacity</label>
+                <input type="range" id="logo-slider" min="0" max="100" value="35" step="1">
+                <span class="value" id="logo-value">35%</span>
+            </div>
         </div>
     </div>
 
@@ -245,7 +274,8 @@
                 const agendaItems = Array.isArray(week.agenda) ? week.agenda : [];
                 const langItems = Array.isArray(week.languageObjectives) ? week.languageObjectives : [];
 
-                const agendaHTML = agendaItems.map(item => `<li>${item}</li>`).join('');
+                const agendaHTML = agendaItems.map(item =>
+                    `<li${isToday(item) ? ' class="today"' : ''}>${item}</li>`).join('');
                 const langHTML = langItems.map(item => `<li>${item}</li>`).join('');
 
                 weekBoard.innerHTML = `
@@ -278,15 +308,54 @@
             }
         }
 
-        function setupSlider() {
+        // Highlights an agenda line that starts with today's date, e.g. "Monday, December 14"
+        function isToday(item) {
+            const now = new Date();
+            const label = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+            const text = item.replace(/<[^>]*>/g, '');
+            return text.startsWith(label + ':') || text.startsWith(label + ' ');
+        }
+
+        // Remembers slider positions on this computer (safe if storage is blocked)
+        function load(key, fallback) {
+            try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
+            catch (e) { return fallback; }
+        }
+        function save(key, value) {
+            try { localStorage.setItem(key, value); } catch (e) {}
+        }
+
+        function setupSliders() {
+            const root = document.documentElement;
             const fontSlider = document.getElementById('font-slider');
+            const fontValue = document.getElementById('font-value');
+            const logoSlider = document.getElementById('logo-slider');
+            const logoValue = document.getElementById('logo-value');
+
+            function applyFont(v) {
+                root.style.fontSize = v + 'px';
+                fontValue.textContent = v + 'px';
+            }
+            function applyLogo(v) {
+                root.style.setProperty('--logo-opacity', v / 100);
+                logoValue.textContent = v + '%';
+            }
+
+            fontSlider.value = load('tv-font-size', 22);
+            logoSlider.value = load('tv-logo-opacity', 35);
+            applyFont(fontSlider.value);
+            applyLogo(logoSlider.value);
+
             fontSlider.addEventListener('input', function() {
-                document.documentElement.style.fontSize = this.value + 'px';
+                applyFont(this.value); save('tv-font-size', this.value);
+            });
+            logoSlider.addEventListener('input', function() {
+                applyLogo(this.value); save('tv-logo-opacity', this.value);
             });
         }
 
         window.onload = () => {
-            setupSlider();
+            setupSliders();
             loadWeeklyData();
         };
     </script>
