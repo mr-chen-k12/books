@@ -187,6 +187,30 @@
             opacity: 0.8;
         }
 
+        /* Cool-down continues on the same line as the description, in a distinct style */
+        .cooldown {
+            font-size: 0.95em;
+            font-weight: 600;
+            font-style: italic;
+            color: #00838f;
+            white-space: normal;
+        }
+        .cooldown::before {
+            content: "▸ ";
+            font-style: normal;
+            color: #00bcd4;
+        }
+        .cooldown em {
+            font-style: normal;
+            font-weight: 900;
+            background: rgba(0, 188, 212, 0.15);
+            padding: 0 0.25rem;
+            border-radius: 4px;
+        }
+        .cooldown.none,
+        .cooldown.none::before { color: #888; }
+        .cooldown.none em { background: rgba(0, 0, 0, 0.06); }
+
         /* Today's agenda line gets a soft highlight */
         li.today {
             background: rgba(255, 235, 59, 0.45);
@@ -275,7 +299,7 @@
                 const langItems = Array.isArray(week.languageObjectives) ? week.languageObjectives : [];
 
                 const agendaHTML = agendaItems.map(item =>
-                    `<li${isToday(item) ? ' class="today"' : ''}>${item}</li>`).join('');
+                    `<li${isToday(item) ? ' class="today"' : ''}>${formatAgendaItem(item)}</li>`).join('');
                 const langHTML = langItems.map(item => `<li>${item}</li>`).join('');
 
                 weekBoard.innerHTML = `
@@ -306,6 +330,17 @@
             if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
                 MathJax.typesetPromise();
             }
+        }
+
+        // Joins the "cool-down" line onto the end of the line before it (JSON stays unchanged)
+        function formatAgendaItem(item) {
+            const parts = item.split(/<br\s*\/?>/i);
+            const i = parts.findIndex((part, idx) => idx > 0 && /cool-?down/i.test(part.replace(/<[^>]*>/g, '')));
+            if (i === -1) return item;
+            const cool = parts.splice(i, 1)[0].trim();
+            const isNone = /^\s*(<em>)?\s*no cool-?down/i.test(cool);
+            parts[i - 1] += ` <span class="cooldown${isNone ? ' none' : ''}">${cool}</span>`;
+            return parts.join('<br>');
         }
 
         // Highlights an agenda line that starts with today's date, e.g. "Monday, December 14"
