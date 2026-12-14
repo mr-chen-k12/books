@@ -296,11 +296,10 @@
 
                 // Ensure sub-arrays exist safely before using mapping mechanisms
                 const agendaItems = Array.isArray(week.agenda) ? week.agenda : [];
-                const langItems = Array.isArray(week.languageObjectives) ? week.languageObjectives : [];
+                const langText = packLanguageObjectives(week.languageObjectives);
 
                 const agendaHTML = agendaItems.map(item =>
                     `<li${isToday(item) ? ' class="today"' : ''}>${formatAgendaItem(item)}</li>`).join('');
-                const langHTML = langItems.map(item => `<li>${item}</li>`).join('');
 
                 weekBoard.innerHTML = `
                     <header>
@@ -320,7 +319,7 @@
                     </div>
                     <div class="content-section">
                         <span class="badge badge-lang">Language Objectives</span>
-                        <ul>${langHTML}</ul>
+                        <p>${langText}</p>
                     </div>
                 `;
                 
@@ -330,6 +329,20 @@
             if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
                 MathJax.typesetPromise();
             }
+        }
+
+        // Packs the language objectives into one sentence:
+        // "Students will (1) ...; (2) ...; (3) ...."  (JSON list stays unchanged)
+        function packLanguageObjectives(list) {
+            if (typeof list === 'string') return list;
+            if (!Array.isArray(list) || list.length === 0) return '';
+            const parts = list.map(item => {
+                let t = String(item).trim().replace(/[.;]+$/, '');
+                if (/^students will\s+/i.test(t)) return t.replace(/^students will\s+/i, '');
+                return t.charAt(0).toLowerCase() + t.slice(1);
+            });
+            if (parts.length === 1) return 'Students will ' + parts[0] + '.';
+            return 'Students will ' + parts.map((t, i) => `(${i + 1}) ${t}`).join('; ') + '.';
         }
 
         // Joins the "cool-down" line onto the end of the line before it (JSON stays unchanged)
