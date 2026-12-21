@@ -219,6 +219,117 @@
             padding: 0.2rem 0.4rem;
         }
          
+        /* AGENDA: label turned 90° counterclockwise down the far left */
+        .agenda-section {
+            display: flex;
+            align-items: stretch;
+            gap: 0.4rem;
+        }
+        .badge-agenda.vertical {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            margin: 0;
+            padding: 0.5rem 0.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 2px;
+        }
+        .agenda-section ul {
+            flex: 1;
+            margin: 0;
+            padding-left: 0.4rem;
+            list-style: none;           /* no bullet points */
+        }
+
+        /* During the current week: today is bigger, the other days are smaller */
+        .agenda-section li.today {
+            font-size: 1.4rem;
+            line-height: 1.3;
+        }
+        .agenda-section li.other-day {
+            font-size: 0.95rem;
+            line-height: 1.25;
+            color: #555;
+        }
+
+        /* Small live clock in the top header */
+        header { position: relative; }
+        .live-clock {
+            position: absolute;
+            right: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8rem;
+            font-weight: 600;
+            opacity: 0.9;
+            white-space: nowrap;
+        }
+        .live-clock .dot {
+            display: inline-block;
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            margin-right: 0.3rem;
+            background: #f9a825;            /* computer clock */
+        }
+        .live-clock .dot.synced { background: #69f0ae; }   /* internet clock */
+
+        /* ================= HOLIDAY THEME ================= */
+        /* Snow falls BEHIND the boards, so it never covers the text */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            display: none;
+        }
+        body.festive #snow-canvas { display: block; }
+
+        /* Room above the first board for the hat */
+        body.festive #all-weeks-container { margin-top: 1.4rem; }
+
+        /* Little drift of snow along the top of each header */
+        body.festive header::after {
+            content: "";
+            position: absolute;
+            left: 0; right: 0; top: 0;
+            height: 16px;
+            background:
+                linear-gradient(#fff, #fff) 0 0 / 100% 5px no-repeat,
+                radial-gradient(circle at 13px 5px, #fff 8px, transparent 9px) 0 0 / 26px 16px repeat-x,
+                radial-gradient(circle at 5px 5px, #fff 5px, transparent 6px) 13px 0 / 26px 16px repeat-x;
+            border-radius: 8px 8px 0 0;
+            opacity: 0.95;
+            pointer-events: none;
+        }
+
+        /* Santa hat sits on the first letter of the week title */
+        .title-wrap { position: relative; display: inline-block; }
+        .santa-hat {
+            display: none;
+            position: absolute;
+            left: -0.75em;
+            top: -0.95em;
+            width: 1.55em;
+            height: auto;
+            transform: rotate(-22deg);
+            filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.25));
+            pointer-events: none;
+        }
+        body.festive .santa-hat { display: block; }
+
+        .config-panel .toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 0;
+            cursor: pointer;
+        }
+
         .loading-text {
             text-align: center;
             margin-top: 2rem;
@@ -227,6 +338,8 @@
     </style>
 </head>
 <body>
+
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
     <div class="config-zone">
         <div class="config-panel">
@@ -240,6 +353,11 @@
                 <input type="range" id="logo-slider" min="0" max="100" value="35" step="1">
                 <span class="value" id="logo-value">35%</span>
             </div>
+            <div class="control">
+                <label class="toggle" for="festive-toggle">
+                    <input type="checkbox" id="festive-toggle"> 🎄 Holiday Theme
+                </label>
+            </div>
         </div>
     </div>
 
@@ -250,13 +368,17 @@
     <script>
         const JSON_URL = 'https://mr-chen-k12.github.io/books/objectives.json';
 
-        async function loadWeeklyData() {
+        let lastRawText = null;
+
+        async function loadWeeklyData(quiet = false) {
             try {
                 const response = await fetch(JSON_URL + '?t=' + new Date().getTime());
                 if (!response.ok) throw new Error('Network response was not ok');
                 
                 // Read as raw text first to execute deep data cleaning
                 const rawText = await response.text();
+                if (quiet && rawText === lastRawText) return;   // nothing changed
+                lastRawText = rawText;
                 
                 // 1. Sanitize mobile/smart curly quotes back to clean code quotes
                 let cleanJSON = rawText
@@ -274,6 +396,7 @@
                 renderWeeks(data);
             } catch (error) {
                 console.error("Failed to parse JSON cleanly:", error);
+                if (quiet) return;   // keep showing the last good version
                 document.getElementById('all-weeks-container').innerHTML = 
                     `<div class="loading-text" style="color: red; background: rgba(255,255,255,0.9); padding: 1.5rem; border-radius: 8px;">
                         <strong>Formatting Error Detected in JSON File</strong><br>
@@ -290,7 +413,10 @@
                 throw new Error("Root element inside objectives.json is not a valid array [].");
             }
 
-            weeksArray.forEach(week => {
+            const today = getToday();
+            renderedDayKey = dayKey(today);
+
+            weeksArray.forEach((week, index) => {
                 const weekBoard = document.createElement('div');
                 weekBoard.className = 'main-board';
 
@@ -298,19 +424,19 @@
                 const agendaItems = Array.isArray(week.agenda) ? week.agenda : [];
                 const langText = packLanguageObjectives(week.languageObjectives);
 
-                const agendaHTML = agendaItems.map(item =>
-                    `<li${isToday(item) ? ' class="today"' : ''}>${formatAgendaItem(item)}</li>`).join('');
+                const agendaHTML = buildAgendaHTML(agendaItems, today);
 
                 weekBoard.innerHTML = `
                     <header>
-                        <h1>${week.weekTitle || 'Untitled Week'}</h1>
+                        <h1><span class="title-wrap">${index === 0 ? SANTA_HAT_SVG : ''}${week.weekTitle || 'Untitled Week'}</span></h1>
+                        ${index === 0 ? '<div class="live-clock" id="live-clock"></div>' : ''}
                     </header>
                     <div class="content-section">
                         <span class="badge badge-obj">Objectives</span>
                         <p>${week.objectives || ''}</p>
                     </div>
-                    <div class="content-section">
-                        <span class="badge badge-agenda">Agenda</span>
+                    <div class="content-section agenda-section">
+                        <span class="badge badge-agenda vertical">Agenda</span>
                         <ul>${agendaHTML}</ul>
                     </div>
                     <div class="content-section">
@@ -329,6 +455,7 @@
             if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
                 MathJax.typesetPromise();
             }
+            updateClockDisplay();
         }
 
         // Packs the language objectives into one sentence:
@@ -356,12 +483,264 @@
             return parts.join('<br>');
         }
 
-        // Highlights an agenda line that starts with today's date, e.g. "Monday, December 14"
-        function isToday(item) {
-            const now = new Date();
-            const label = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-            const text = item.replace(/<[^>]*>/g, '');
-            return text.startsWith(label + ':') || text.startsWith(label + ' ');
+        /* =========================================================
+           CLOCK: uses the internet time when it can get it,
+           otherwise the computer's own clock.
+           Preview any day by adding ?date=2026-12-22 to the address.
+           ========================================================= */
+        let clockOffsetMs = 0;          // internet time minus computer time
+        let clockSource = 'computer';
+        let renderedDayKey = null;
+        const previewDate = (() => {
+            const m = new URLSearchParams(location.search).get('date');
+            if (!m || !/^\d{4}-\d{2}-\d{2}$/.test(m)) return null;
+            const [y, mo, d] = m.split('-').map(Number);
+            return new Date(y, mo - 1, d, 9, 0, 0);
+        })();
+
+        function now() {
+            if (previewDate) return previewDate;
+            return new Date(Date.now() + clockOffsetMs);
+        }
+        function getToday() {
+            const n = now();
+            return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+        }
+        function dayKey(d) {
+            return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+        }
+
+        async function fetchWithTimeout(url, ms = 5000) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), ms);
+            try { return await fetch(url, { signal: ctrl.signal, cache: 'no-store' }); }
+            finally { clearTimeout(timer); }
+        }
+
+        // Each source returns the internet time in milliseconds, or throws
+        const TIME_SOURCES = [
+            async () => {
+                const r = await fetchWithTimeout('https://worldtimeapi.org/api/timezone/Etc/UTC');
+                const d = await r.json();
+                if (typeof d.unixtime !== 'number') throw new Error('bad');
+                return Date.parse(d.utc_datetime) || d.unixtime * 1000;
+            },
+            async () => {
+                const r = await fetchWithTimeout('https://timeapi.io/api/Time/current/zone?timeZone=UTC');
+                const d = await r.json();
+                const t = Date.parse(String(d.dateTime).slice(0, 23) + 'Z');
+                if (isNaN(t)) throw new Error('bad');
+                return t;
+            },
+            async () => {
+                // Fallback: the "Date" header from GitHub, if the browser lets us read it
+                const r = await fetchWithTimeout(JSON_URL + '?clock=' + Date.now());
+                const t = Date.parse(r.headers.get('date'));
+                if (isNaN(t)) throw new Error('no date header');
+                return t;
+            }
+        ];
+
+        async function syncClock() {
+            for (const source of TIME_SOURCES) {
+                try {
+                    const sent = Date.now();
+                    const internet = await source();
+                    const received = Date.now();
+                    // Correct for the time the request took to travel
+                    clockOffsetMs = internet + (received - sent) / 2 - received;
+                    clockSource = 'internet';
+                    console.log('Clock synced with internet. Computer is off by',
+                        Math.round(clockOffsetMs / 1000), 'seconds.');
+                    return;
+                } catch (e) { /* try the next source */ }
+            }
+            clockOffsetMs = 0;
+            clockSource = 'computer';
+            console.log('Internet time unavailable; using the computer clock.');
+        }
+
+        function updateClockDisplay() {
+            const el = document.getElementById('live-clock');
+            if (!el) return;
+            const n = now();
+            const day = n.toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' });
+            const time = n.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            const synced = clockSource === 'internet' && !previewDate;
+            el.innerHTML = `<span class="dot${synced ? ' synced' : ''}"></span>${day} · ${previewDate ? 'preview' : time}`;
+            el.title = previewDate ? 'Preview date from the address bar'
+                     : synced ? 'Time from the internet' : 'Time from this computer';
+        }
+
+        // Every 20 seconds: update the clock; when the day changes, refresh the whole page
+        function startTicker() {
+            setInterval(() => {
+                updateClockDisplay();
+                if (!previewDate && renderedDayKey && dayKey(getToday()) !== renderedDayKey) {
+                    location.reload();
+                }
+            }, 20000);
+            // Every 15 minutes: pick up any edits to objectives.json without a full refresh
+            setInterval(() => loadWeeklyData(true), 15 * 60 * 1000);
+            // Every 6 hours: re-check the internet time
+            setInterval(syncClock, 6 * 60 * 60 * 1000);
+        }
+
+        /* =========================================================
+           AGENDA: all days are shown. In the week that includes today,
+           today's line is larger and the other days are smaller.
+           ========================================================= */
+        const MONTHS = ['january','february','march','april','may','june','july',
+                        'august','september','october','november','december'];
+
+        function plainText(html) {
+            return String(html).replace(/<[^>]*>/g, '').trim();
+        }
+
+        // Reads "Monday, December 21: ..." and returns that date (year closest to today)
+        function parseItemDate(text, today) {
+            const m = text.match(/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),\s+([A-Za-z]+)\.?\s+(\d{1,2})\b/);
+            if (!m) return null;
+            const month = MONTHS.findIndex(name => name.startsWith(m[2].toLowerCase().slice(0, 3)));
+            if (month === -1) return null;
+            const day = Number(m[3]);
+            let best = null;
+            for (const y of [today.getFullYear() - 1, today.getFullYear(), today.getFullYear() + 1]) {
+                const d = new Date(y, month, day);
+                if (!best || Math.abs(d - today) < Math.abs(best - today)) best = d;
+            }
+            return best;
+        }
+
+        function buildAgendaHTML(rawItems, today) {
+            const todayKey = dayKey(today);
+            const items = rawItems.map(raw => {
+                const date = parseItemDate(plainText(raw), today);
+                return { raw, isToday: !!date && dayKey(date) === todayKey };
+            });
+            const weekHasToday = items.some(it => it.isToday);
+
+            return items.map(it => {
+                const cls = it.isToday ? 'today' : (weekHasToday ? 'other-day' : '');
+                return `<li${cls ? ` class="${cls}"` : ''}>${formatAgendaItem(it.raw)}</li>`;
+            }).join('');
+        }
+
+        /* ================= HOLIDAY THEME ================= */
+        const SANTA_HAT_SVG = `
+        <svg class="santa-hat" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- red cap, flopping over to the right -->
+            <path d="M14 82 C 22 46, 46 14, 78 12 C 98 11, 110 24, 108 44
+                     C 100 34, 90 30, 82 36 C 92 50, 96 66, 98 82 Z" fill="#d62828"/>
+            <path d="M78 12 C 98 11, 110 24, 108 44 C 100 34, 90 30, 82 36
+                     C 80 28, 79 20, 78 12 Z" fill="#a4161a"/>
+            <path d="M30 70 C 38 46, 54 26, 72 20" stroke="#ff6b6b" stroke-width="5"
+                  stroke-linecap="round" fill="none" opacity="0.55"/>
+            <!-- white fur band -->
+            <rect x="6" y="76" width="100" height="24" rx="12" fill="#ffffff"/>
+            <path d="M14 88 q 8 -6 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 12 0"
+                  stroke="#e3e9ef" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- pom-pom -->
+            <circle cx="106" cy="48" r="12" fill="#ffffff"/>
+            <circle cx="102" cy="44" r="4" fill="#eef3f7"/>
+        </svg>`;
+
+        // Gentle snowfall drawn behind the boards
+        const Snow = (() => {
+            const canvas = document.getElementById('snow-canvas');
+            const ctx = canvas.getContext('2d');
+            const reduceMotion = window.matchMedia &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let flakes = [], running = false, last = 0, w = 0, h = 0;
+
+            function resize() {
+                const dpr = window.devicePixelRatio || 1;
+                w = window.innerWidth; h = window.innerHeight;
+                canvas.width = w * dpr; canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            function makeFlake(anywhere) {
+                const r = 2 + Math.random() * 5;
+                return {
+                    x: Math.random() * w,
+                    y: anywhere ? Math.random() * h : -10,
+                    r,
+                    speed: 12 + r * 6 + Math.random() * 10,     // pixels per second
+                    drift: 10 + Math.random() * 20,
+                    phase: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.6,
+                    angle: Math.random() * Math.PI,
+                    alpha: 0.5 + Math.random() * 0.45
+                };
+            }
+            function drawFlake(f) {
+                ctx.save();
+                ctx.translate(f.x, f.y);
+                ctx.rotate(f.angle);
+                ctx.globalAlpha = f.alpha;
+                ctx.strokeStyle = '#5f9fd1';
+                ctx.fillStyle = '#7db6e0';
+                if (f.r < 4) {
+                    ctx.beginPath(); ctx.arc(0, 0, f.r * 0.6, 0, Math.PI * 2); ctx.fill();
+                } else {
+                    ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+                    for (let i = 0; i < 6; i++) {          // six-armed snowflake
+                        ctx.rotate(Math.PI / 3);
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0); ctx.lineTo(0, -f.r);
+                        ctx.moveTo(0, -f.r * 0.55); ctx.lineTo(f.r * 0.3, -f.r * 0.8);
+                        ctx.moveTo(0, -f.r * 0.55); ctx.lineTo(-f.r * 0.3, -f.r * 0.8);
+                        ctx.stroke();
+                    }
+                }
+                ctx.restore();
+            }
+            function frame(t) {
+                if (!running) return;
+                const dt = Math.min(0.05, (t - last) / 1000 || 0);
+                last = t;
+                ctx.clearRect(0, 0, w, h);
+                for (const f of flakes) {
+                    f.y += f.speed * dt;
+                    f.phase += dt * 0.8;
+                    f.x += Math.sin(f.phase) * f.drift * dt;
+                    f.angle += f.spin * dt;
+                    if (f.y > h + 10) Object.assign(f, makeFlake(false));
+                    if (f.x > w + 10) f.x = -10; else if (f.x < -10) f.x = w + 10;
+                    drawFlake(f);
+                }
+                requestAnimationFrame(frame);
+            }
+            window.addEventListener('resize', resize);
+            return {
+                start() {
+                    if (running) return;
+                    resize();
+                    flakes = Array.from({ length: reduceMotion ? 25 : 70 }, () => makeFlake(true));
+                    running = true;
+                    if (reduceMotion) { running = false; ctx.clearRect(0, 0, w, h); flakes.forEach(drawFlake); return; }
+                    last = performance.now();
+                    requestAnimationFrame(frame);
+                },
+                stop() { running = false; ctx.clearRect(0, 0, w, h); }
+            };
+        })();
+
+        function setupFestive() {
+            const toggle = document.getElementById('festive-toggle');
+            // Default: on in December; the switch in the side panel overrides it
+            const saved = load('tv-festive', null);
+            const on = saved === null ? now().getMonth() === 11 : saved === 'on';
+            function apply(v) {
+                document.body.classList.toggle('festive', v);
+                v ? Snow.start() : Snow.stop();
+            }
+            toggle.checked = on;
+            apply(on);
+            toggle.addEventListener('change', function() {
+                save('tv-festive', this.checked ? 'on' : 'off');
+                apply(this.checked);
+            });
         }
 
         // Remembers slider positions on this computer (safe if storage is blocked)
@@ -402,9 +781,17 @@
             });
         }
 
-        window.onload = () => {
+        window.onload = async () => {
             setupSliders();
-            loadWeeklyData();
+            setupFestive();
+            const firstLoad = loadWeeklyData();       // show the board right away (computer clock)
+            const sync = syncClock();                 // meanwhile, ask the internet for the time
+            await firstLoad;
+            await sync;
+            // If the internet says it is a different day than the computer, redraw for the right day
+            if (renderedDayKey && dayKey(getToday()) !== renderedDayKey) await loadWeeklyData();
+            updateClockDisplay();
+            startTicker();
         };
     </script>
 </body>
