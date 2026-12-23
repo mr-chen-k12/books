@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#edf1f4">
+<title>Chemistry 67 Study</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f5fa8'/><path d='M12 6h8M14 6v7L7 25h18l-7-12V6' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<script>try{var t=JSON.parse(localStorage.getItem('te67-v1')||'{}').theme;document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<style>
+:root{--bg:#edf1f4;--card:#fff;--ink:#15293a;--mute:#53677a;--line:#b9c7d3;--soft:#e2e9ef;--blue:#1f5fa8;--on:#fff;--ok:#17693f;--okbg:#e0f2e7;--no:#a62b1f;--nobg:#fbe6e2;--warn:#8a5300;--warnbg:#fff0cf;color-scheme:light}
+[data-theme=dark]{--bg:#0c1d2f;--card:#132a42;--ink:#e8f0f7;--mute:#a3b8cb;--line:#365270;--soft:#1c3854;--blue:#8ec1f5;--on:#0c1d2f;--ok:#7fdca6;--okbg:#143f35;--no:#ffaa9e;--nobg:#4a2530;--warn:#ffd27a;--warnbg:#40371f;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100dvh;overflow-x:hidden}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.1;margin:0;font-weight:700}
+h1{font-size:34px;overflow-wrap:anywhere}h2{font-size:23px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;gap:8px;padding:6px 12px}
+.bar b{flex:1;font:700 21px/1.1 "Barlow Condensed",Barlow,sans-serif;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:44px;height:44px;border:0;background:none;border-radius:8px;display:grid;place-items:center;flex:none}
+.ic:hover{background:var(--soft)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:760px;margin:auto;padding:20px 16px 40px}
+.btn{min-height:48px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);padding:10px 18px;font-weight:600}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.btn.bad{background:var(--no);border-color:var(--no);color:var(--card)}
+.btn:disabled{opacity:.45;cursor:default}
+.mute{color:var(--mute)}
+.stack{display:grid;gap:12px}
+/* home */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);background:var(--card);margin:18px 0}
+.stats div{padding:10px 12px;border-left:1px solid var(--line)}.stats div:first-child{border:0}
+.stats strong{display:block;font:700 28px/1.1 "Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.stats span{font-size:15px;color:var(--mute)}
+.act{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:14px 16px;min-height:72px}
+.act span{flex:1}.act strong{display:block;font-size:19px;line-height:1.25}.act small{font-size:15px;color:var(--mute)}
+.act.pri{background:var(--blue);border-color:var(--blue);color:var(--on)}.act.pri small{color:inherit}
+.act.rev{background:var(--warnbg);border-color:var(--warn)}.act.rev strong,.act.rev svg{color:var(--warn)}.act.rev small{color:var(--ink)}
+.two{display:grid;gap:12px}@media(min-width:600px){.two{grid-template-columns:1fr 1fr}}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;margin-top:14px;background:var(--card)}
+.seg button{flex:1;border:0;background:none;padding:10px 6px;min-height:46px;font-weight:600}.seg [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.topics{border-top:1px solid var(--line);margin-top:10px}
+.topics h3{font-size:16px;margin:18px 0 2px}
+.tp{display:flex;width:100%;gap:12px;align-items:center;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:12px 4px;min-height:52px}
+.tp:hover{background:var(--soft)}.tp span:first-child{flex:1}.tp .n{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tp .m{width:64px;height:8px;background:var(--soft);display:flex;flex:none;border:1px solid var(--line)}.m i{background:var(--ok)}.m u{background:var(--no)}
+/* quiz */
+#stage{touch-action:pan-y;overflow:visible}
+.card{background:var(--card);border:1.5px solid var(--ink);will-change:transform}
+.tb{display:grid;grid-template-columns:auto 1fr auto;border-bottom:1.5px solid var(--ink);font-size:15px;line-height:1.3}
+.tb div{padding:8px 12px;border-left:1px solid var(--line);display:flex;align-items:center}.tb div:first-child{border:0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb .miss{color:var(--warn);font-weight:600}
+.in{padding:16px}
+.q{font-size:19px;line-height:1.45}.q p{margin:0 0 12px}.q ul{padding-left:22px}
+.q table{border-collapse:collapse;width:100%;margin-bottom:12px;font-size:16px}.q td,.q th{border:1px solid var(--line);padding:7px 10px;text-align:left}.q th{background:var(--soft)}
+.fig{display:block;width:100%;border:1px solid var(--line);background:#fff;padding:8px;margin:0 0 14px;border-radius:4px;cursor:zoom-in;color:#15293a;font-size:14px}
+.fig img{display:block;max-width:100%;max-height:44vh;margin:auto;height:auto;min-width:min(100%,220px);object-fit:contain}
+.fig.tiny img{min-width:0}
+.opts{display:grid;gap:10px;margin-top:4px}
+.op{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:11px 12px;min-height:54px;width:100%;line-height:1.35}
+.op:hover:not([aria-disabled=true]){border-color:var(--blue)}
+.op .k{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-weight:700;font-size:16px}
+.op .x{flex:1;min-width:0}.op img{display:block;max-width:100%;max-height:150px;background:#fff;padding:6px;border-radius:4px}
+.op .s{font-weight:700;font-size:15px;white-space:nowrap}
+.op[aria-disabled=true]{cursor:default}
+.op.ok{border-color:var(--ok);background:var(--okbg)}.op.ok .k,.op.ok .s{color:var(--ok)}
+.op.no{border-color:var(--no);background:var(--nobg)}.op.no .k,.op.no .s{color:var(--no)}
+.why{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.why h2{margin-bottom:6px}.why.g h2{color:var(--ok)}.why.b h2{color:var(--no)}.why p{margin:0 0 10px}
+sub,sup{line-height:0;font-size:.74em}.why{overflow-wrap:anywhere}
+.nav{position:sticky;bottom:0;background:var(--bg);display:flex;gap:10px;align-items:center;padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.nav .btn{flex:1}.pg{height:5px;background:var(--soft);margin-bottom:14px}.pg i{display:block;height:100%;background:var(--blue)}
+.hint{text-align:center;font-size:15px;color:var(--mute);margin:12px 0 0}
+textarea{width:100%;min-height:220px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:12px;resize:vertical}
+/* dialogs */
+dialog{color:var(--ink);background:var(--card);border:1.5px solid var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(5,15,25,.55)}
+#menu{margin:0;height:100dvh;max-height:none;width:min(320px,86vw);border-width:0 1.5px 0 0;padding:calc(10px + env(safe-area-inset-top)) 10px 20px;overflow:auto}
+#menu .hd{display:flex;align-items:center;justify-content:space-between;padding-left:10px;margin-bottom:6px}
+.mi{display:flex;gap:14px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:12px 10px;min-height:52px;border-radius:8px;font-weight:500;text-decoration:none;color:inherit}
+.mi:hover{background:var(--soft)}.mi.red{color:var(--no)}#menu hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+.row{display:flex;gap:10px;margin-top:18px}.row .btn{flex:1}
+#zoom{max-width:none;width:100vw;height:100dvh;max-height:none;background:#fff;border:0;padding:56px 10px 10px;overflow:auto}
+#zoom img{display:block;width:max(100%,720px);max-width:1100px;margin:auto}#zoom .ic{position:fixed;top:6px;right:6px;background:#15293a;color:#fff}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:8px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;width:max-content;max-width:calc(100vw - 32px)}#toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<button class="ic" id="bMenu" aria-label="Open menu"><svg class="i"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<b id="ttl"></b>
+<button class="ic" id="bDark"></button>
+</div></header>
+<main id="app"></main>
+<div id="live" class="sr" aria-live="polite"></div><div id="toast" role="status"></div>
+<dialog id="menu" aria-label="Menu"></dialog>
+<dialog id="ask" aria-labelledby="askT"></dialog>
+<dialog id="zoom" aria-label="Enlarged figure"></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script>
+/* ---------- QUESTIONS ----------
+   To add your own, copy a line: o = objective number (1-16), q = question,
+   c = choices with the CORRECT ONE FIRST (they are shuffled on screen),
+   e = explanation, img = file name inside /images, alt = description of the image. */
+const PUBLIC=[
+{"o": 1, "q": "An element has two isotopes. One has a mass of 10.0 u and an abundance of 20%. The other has a mass of 11.0 u and an abundance of 80%. What is the element's average atomic mass?", "c": ["10.8 u", "10.2 u", "10.5 u", "11.0 u"], "e": "Weight each mass by its abundance: 0.20 × 10.0 + 0.80 × 11.0 = 10.8 u. The average lies closer to the more common isotope."},
+{"o": 1, "q": "What is the greatest number of electrons that can occupy the third principal energy level (n = 3)?", "c": ["18", "8", "10", "32"], "e": "Level n holds 2n² electrons: 2 × 3² = 18. These fill the 3s (2), 3p (6), and 3d (10) subshells."},
+{"o": 1, "q": "Each arrow in the energy level diagram shows an electron transition. Which transition emits light with the shortest wavelength?", "c": ["S", "P", "Q", "R"], "e": "Energy and wavelength are inversely related. Transition S (n = 4 to n = 1) has the largest energy drop, so its photon has the shortest wavelength.", "img": "levels.svg", "alt": "Energy level diagram with levels n = 1 at the bottom to n = 4 at the top, spaced more closely toward the top. Arrow P goes from 4 to 3, Q from 3 to 2, R from 2 to 1, and S from 4 to 1"},
+{"o": 1, "q": "How many protons, neutrons, and electrons are in an iron-56 ion with a 3+ charge? (Atomic number of iron: 26)", "c": ["26 protons, 30 neutrons, 23 electrons", "26 protons, 30 neutrons, 29 electrons", "23 protons, 33 neutrons, 26 electrons", "26 protons, 56 neutrons, 23 electrons"], "e": "The atomic number gives 26 protons. Neutrons = 56 − 26 = 30. A 3+ ion has lost three electrons: 26 − 3 = 23."},
+{"o": 2, "q": "The table shows the first four ionization energies of an element. In which group is the element most likely found?", "c": ["Group 13", "Group 1", "Group 2", "Group 14"], "e": "The large jump comes between the third and fourth values. The fourth electron is therefore a core electron, so the atom has three valence electrons.", "img": "ie.svg", "alt": "Table of ionization energies in kilojoules per mole. First 578, second 1,817, third 2,745, fourth 11,577"},
+{"o": 2, "q": "The ions O²⁻, F⁻, Na⁺, and Mg²⁺ all have 10 electrons. Which one has the smallest radius?", "c": ["Mg²⁺", "O²⁻", "F⁻", "Na⁺"], "e": "With equal numbers of electrons, the ion with the most protons pulls them in most tightly. Magnesium has 12 protons."},
+{"o": 2, "q": "Which lettered element on the periodic table outline has the highest electronegativity?", "c": ["X", "W", "Y", "Z"], "e": "Electronegativity increases toward the upper right, leaving out the noble gases. X is in Group 17, Period 2, which is fluorine's position.", "img": "ptable.svg", "alt": "Periodic table outline. W is in Group 1, Period 4. X is in Group 17, Period 2. Y is in Group 8, Period 4. Z is in Group 14, Period 5"},
+{"o": 3, "q": "What is the name of Fe₂(SO₄)₃?", "c": ["iron(III) sulfate", "iron(II) sulfate", "iron(III) sulfite", "diiron trisulfate"], "e": "Three sulfate ions carry a total charge of 6−, so each of the two iron ions is 3+. Greek prefixes are not used for ionic compounds."},
+{"o": 3, "q": "To which class of organic compounds does the molecule shown belong?", "c": ["Ester", "Ketone", "Ether", "Carboxylic acid"], "e": "An ester has a C=O carbon bonded to an oxygen that is bonded to another carbon. In a carboxylic acid, that oxygen would be bonded to hydrogen.", "img": "ester.svg", "alt": "Structural formula: a CH3 group bonded to CH2, bonded to a carbon that is double bonded to one oxygen and single bonded to a second oxygen, which is bonded to another CH3 group"},
+{"o": 4, "q": "What is the molecular geometry of PCl₃?", "c": ["trigonal pyramidal", "trigonal planar", "tetrahedral", "T-shaped"], "e": "Phosphorus has three bonding pairs and one lone pair. The four electron groups are arranged tetrahedrally, and the atoms form a trigonal pyramid."},
+{"o": 4, "q": "A white solid melts at 801°C. It does not conduct electricity as a solid, but it conducts well when melted. What type of bonding does it have?", "c": ["Ionic", "Metallic", "Nonpolar covalent", "Covalent network"], "e": "Ions are locked in place in the solid but free to move in the liquid. A metal would conduct in both states."},
+{"o": 4, "q": "How many sigma (σ) and pi (π) bonds are in a molecule of HCN?", "c": ["2 sigma and 2 pi", "1 sigma and 3 pi", "3 sigma and 1 pi", "4 sigma and 0 pi"], "e": "The H–C single bond is one sigma bond. The C≡N triple bond is one sigma bond and two pi bonds."},
+{"o": 5, "q": "A 63.2 g metal sample is lowered into water, as shown. What is the density of the metal?", "c": ["7.9 g/mL", "2.3 g/mL", "3.2 g/mL", "0.13 g/mL"], "e": "The metal's volume is the rise in water level: 28.0 − 20.0 = 8.0 mL. Density = 63.2 ÷ 8.0 = 7.9 g/mL.", "img": "cylinders.svg", "alt": "Two graduated cylinders marked in milliliters. Before the metal is added the water is at 20 milliliters. With the metal at the bottom the water is at 28 milliliters"},
+{"o": 5, "q": "Which observation is the best evidence of a chemical change?", "c": ["Two clear solutions form a yellow solid when mixed.", "An ice cube turns to liquid in a warm room.", "Sugar disappears when stirred into water.", "Water bubbles when it reaches 100°C."], "e": "A precipitate shows that a new substance has formed. Melting, dissolving, and boiling leave the substances' identities unchanged."},
+{"o": 5, "q": "Which procedure best separates a mixture of sand and table salt so that both are recovered?", "c": ["Add water, filter, then evaporate the water", "Heat the mixture until the salt melts away", "Filter the dry mixture through paper", "Pass a magnet through the mixture"], "e": "Salt dissolves and sand does not. Filtering collects the sand, and evaporating the filtrate leaves the salt."},
+{"o": 6, "q": "When the equation Al + O₂ → Al₂O₃ is balanced with the smallest whole numbers, what is the coefficient of O₂?", "c": ["3", "2", "4", "6"], "e": "The balanced equation is 4Al + 3O₂ → 2Al₂O₃, with 4 aluminum atoms and 6 oxygen atoms on each side."},
+{"o": 6, "q": "An activity series, from most to least reactive, is Zn, Fe, Pb, Cu, Ag. Which pair will react?", "c": ["Fe(s) and CuSO₄(aq)", "Cu(s) and ZnSO₄(aq)", "Ag(s) and Pb(NO₃)₂(aq)", "Pb(s) and FeSO₄(aq)"], "e": "A metal can replace the ion of a metal below it in the series. Iron is above copper, so iron dissolves and copper forms."},
+{"o": 6, "q": "Solutions of AgNO₃ and NaCl are mixed. What is the net ionic equation?", "c": ["Ag⁺(aq) + Cl⁻(aq) → AgCl(s)", "Na⁺(aq) + NO₃⁻(aq) → NaNO₃(s)", "Ag⁺(aq) + NO₃⁻(aq) → AgNO₃(s)", "Na⁺(aq) + Cl⁻(aq) → NaCl(s)"], "e": "Silver chloride is insoluble and precipitates. Na⁺ and NO₃⁻ stay dissolved as spectator ions, so they are left out."},
+{"o": 7, "q": "In the reaction N₂ + 3H₂ → 2NH₃, 2.0 mol of N₂ is mixed with 3.0 mol of H₂. What is the greatest amount of NH₃ that can form?", "c": ["2.0 mol", "3.0 mol", "4.0 mol", "5.0 mol"], "e": "3.0 mol of H₂ needs only 1.0 mol of N₂, so H₂ is limiting. 3.0 × 2/3 = 2.0 mol of NH₃."},
+{"o": 7, "q": "The box shows a mixture of hydrogen and oxygen molecules before a spark. After 2H₂ + O₂ → 2H₂O goes to completion, what is in the box?", "c": ["4 H₂O and 1 O₂", "4 H₂O only", "3 H₂O and 1 H₂", "6 H₂O and 1 O₂"], "e": "Four H₂ molecules react with two O₂ molecules to make four H₂O. One of the three O₂ molecules is left over.", "img": "particles.svg", "alt": "A box containing 4 hydrogen molecules and 3 oxygen molecules"},
+{"o": 7, "q": "A reaction should produce 12.0 g of product. A student collects 9.0 g. What is the percent yield?", "c": ["75%", "25%", "108%", "133%"], "e": "Percent yield = actual ÷ theoretical × 100 = 9.0 ÷ 12.0 × 100 = 75%."},
+{"o": 8, "q": "A compound is 40.0% carbon, 6.7% hydrogen, and 53.3% oxygen by mass. What is its empirical formula?", "c": ["CH₂O", "CHO", "C₂H₄O", "C₆HO₈"], "e": "In 100 g: 40.0 ÷ 12.0 = 3.33 mol C, 6.7 ÷ 1.0 = 6.7 mol H, and 53.3 ÷ 16.0 = 3.33 mol O. The ratio is 1 : 2 : 1."},
+{"o": 8, "q": "About how many molecules are in 9.0 g of water? (Molar mass: 18.0 g/mol)", "c": ["3.0 × 10²³", "6.0 × 10²³", "1.2 × 10²⁴", "5.4 × 10²⁴"], "e": "9.0 ÷ 18.0 = 0.50 mol. 0.50 × 6.02 × 10²³ ≈ 3.0 × 10²³ molecules."},
+{"o": 8, "q": "What is the percent nitrogen by mass in ammonium nitrate, NH₄NO₃? (Molar mass: 80.0 g/mol)", "c": ["35.0%", "17.5%", "22.2%", "28.0%"], "e": "There are two nitrogen atoms: 2 × 14.0 = 28.0 g per mole. 28.0 ÷ 80.0 × 100 = 35.0%."},
+{"o": 9, "q": "A student adds water to 50.0 mL of 6.0 M HCl until the total volume is 300.0 mL. What is the new concentration?", "c": ["1.0 M", "0.83 M", "1.2 M", "36 M"], "e": "M₁V₁ = M₂V₂, so M₂ = 6.0 × 50.0 ÷ 300.0 = 1.0 M. In the lab, acid is always added to water, not the reverse."},
+{"o": 9, "q": "What is the pH of 0.0010 M HNO₃, a strong acid?", "c": ["3.0", "1.0", "4.0", "11.0"], "e": "A strong acid ionizes completely, so [H⁺] = 1.0 × 10⁻³ M and pH = 3.0. The pOH is 11.0."},
+{"o": 9, "q": "A saturated solution of the salt shown is made with 100 g of water at 60°C, then cooled to 20°C. About how much solid forms?", "c": ["80 g", "30 g", "110 g", "140 g"], "e": "The curve reads about 110 g at 60°C and 30 g at 20°C. The difference, about 80 g, comes out of solution.", "img": "solcurve.svg", "alt": "Solubility curve in grams of salt per 100 grams of water. It passes through 30 grams at 20 degrees Celsius and 110 grams at 60 degrees Celsius"},
+{"o": 9, "q": "Each solution has a concentration of 1.0 mol of solute per kilogram of water. Which has the highest boiling point?", "c": ["CaCl₂", "NaCl", "glucose", "ethylene glycol"], "e": "Boiling point elevation depends on the number of dissolved particles. CaCl₂ gives three ions per formula unit, NaCl gives two, and the others stay as single molecules."},
+{"o": 10, "q": "A balloon holds 3.0 L of gas at 300 K. What is its volume at 450 K if the pressure stays the same?", "c": ["4.5 L", "2.0 L", "3.5 L", "6.0 L"], "e": "At constant pressure, volume is proportional to Kelvin temperature: 3.0 × 450 ÷ 300 = 4.5 L."},
+{"o": 10, "q": "The curves show molecular speeds in the same gas at two temperatures. What do they show?", "c": ["Y is hotter, because more of its molecules move at high speed.", "X is hotter, because its peak is taller.", "Y is hotter, because it contains more molecules.", "X is hotter, because its molecules have a higher average speed."], "e": "Raising the temperature shifts the distribution toward higher speeds and spreads it out. The area under each curve is the same because the number of molecules is the same.", "img": "maxwell.svg", "alt": "Two speed distribution curves. Curve X has a tall, narrow peak at a lower speed. Curve Y has a lower, wider peak at a higher speed and extends further to the right"},
+{"o": 10, "q": "A tank holds 1.0 mol of helium and 3.0 mol of neon at a total pressure of 8.0 atm. What is the partial pressure of helium?", "c": ["2.0 atm", "2.7 atm", "4.0 atm", "6.0 atm"], "e": "Helium's mole fraction is 1.0 ÷ 4.0 = 0.25. Its partial pressure is 0.25 × 8.0 = 2.0 atm."},
+{"o": 10, "q": "How many moles of gas fill a 24.6 L container at 300 K and 1.00 atm? (R = 0.0821 L·atm/(mol·K))", "c": ["1.00 mol", "0.100 mol", "1.10 mol", "2.00 mol"], "e": "n = PV ÷ RT = (1.00 × 24.6) ÷ (0.0821 × 300) = 1.00 mol."},
+{"o": 11, "q": "The graph shows the boiling points of four hydrides. Why is water's boiling point so much higher than the others?", "c": ["Its molecules form strong hydrogen bonds with each other.", "It has the greatest molar mass.", "Its O–H bonds break when it boils.", "It has the strongest dispersion forces."], "e": "Hydrogen bonds between water molecules take extra energy to overcome. Boiling separates molecules but does not break the O–H bonds inside them. Water has the smallest molar mass of the four.", "img": "hydrides.svg", "alt": "Bar graph of boiling points. Water 100, hydrogen sulfide about minus 60, hydrogen selenide about minus 41, and hydrogen telluride about minus 2 degrees Celsius"},
+{"o": 11, "q": "Which substance dissolves best in hexane, C₆H₁₄?", "c": ["I₂", "NaCl", "CH₃OH", "glucose"], "e": "Hexane is nonpolar, and so is iodine. Both attract other molecules through dispersion forces. The other choices are ionic or polar."},
+{"o": 11, "q": "Two liquids are at the same temperature. Liquid J has stronger intermolecular forces than liquid K. What else is true of liquid J?", "c": ["It has a lower vapor pressure.", "It evaporates more quickly.", "It has a lower boiling point.", "Its molecules have more kinetic energy."], "e": "Stronger attractions let fewer molecules escape, so vapor pressure is lower and the boiling point is higher. Average kinetic energy depends only on temperature."},
+{"o": 12, "q": "What is the equilibrium constant expression for CaCO₃(s) ⇌ CaO(s) + CO₂(g)?", "c": ["K = [CO₂]", "K = [CaO][CO₂]", "K = [CaO][CO₂]/[CaCO₃]", "K = 1/[CO₂]"], "e": "Pure solids are left out of the expression because their concentrations do not change."},
+{"o": 12, "q": "The reaction Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺ is at equilibrium. The product is deep red. What happens when more Fe³⁺ is added at the same temperature?", "c": ["The red color deepens, and K stays the same.", "The red color deepens, and K increases.", "The red color fades, and K stays the same.", "The red color fades, and K decreases."], "e": "Adding a reactant shifts the equilibrium toward the product. Only a change in temperature changes the value of K."},
+{"o": 12, "q": "For the reaction A ⇌ B, K = 4.0. A mixture contains 0.50 M A and 1.0 M B. What will happen?", "c": ["The reaction moves forward, because Q is less than K.", "The reaction moves in reverse, because Q is less than K.", "The reaction moves in reverse, because Q is greater than K.", "Nothing, because the mixture is at equilibrium."], "e": "Q = 1.0 ÷ 0.50 = 2.0. Because Q is less than K, more B must form to reach equilibrium."},
+{"o": 13, "q": "The solid curve shows a reaction. What does the dashed curve most likely show?", "c": ["The same reaction with a catalyst", "The same reaction at a higher temperature", "The same reaction with more reactant", "A reaction that releases more energy"], "e": "A catalyst provides a path with a lower activation energy. The reactants and products, and so the overall energy change, stay the same.", "img": "catalyst.svg", "alt": "Energy diagram with two curves that start and end at the same levels. The dashed curve has a lower peak than the solid curve"},
+{"o": 13, "q": "A first-order reaction has a half-life of 20 minutes. If the starting concentration is 0.80 M, what is the concentration after 60 minutes?", "c": ["0.10 M", "0.20 M", "0.27 M", "0.40 M"], "e": "Sixty minutes is three half-lives: 0.80 → 0.40 → 0.20 → 0.10 M."},
+{"o": 13, "q": "Which rate law fits the data in the table?", "c": ["rate = k[A]²[B]", "rate = k[A][B]", "rate = k[A][B]²", "rate = k[A]²[B]²"], "e": "From trial 1 to 2, [A] doubles and the rate goes up four times, so the order in A is 2. From trial 1 to 3, [B] doubles and the rate doubles, so the order in B is 1.", "img": "rates.svg", "alt": "Table. Trial 1: A 0.10 molar, B 0.10 molar, rate 0.002. Trial 2: A 0.20, B 0.10, rate 0.008. Trial 3: A 0.10, B 0.20, rate 0.004 molar per second"},
+{"o": 14, "q": "How much heat is needed to warm 200. g of water from 20.0°C to 35.0°C? (Specific heat of water: 4.18 J/(g·°C))", "c": ["12.5 kJ", "0.836 kJ", "16.7 kJ", "29.3 kJ"], "e": "q = mcΔT = 200 × 4.18 × 15.0 = 12,540 J, or about 12.5 kJ. The change in temperature is used, not the final temperature."},
+{"o": 14, "q": "In which reaction does the entropy of the system increase?", "c": ["2KClO₃(s) → 2KCl(s) + 3O₂(g)", "N₂(g) + 3H₂(g) → 2NH₃(g)", "H₂O(g) → H₂O(l)", "Ag⁺(aq) + Cl⁻(aq) → AgCl(s)"], "e": "A solid produces a gas, which has far more possible arrangements. The other reactions reduce the amount of gas or lock free ions into a solid."},
+{"o": 14, "q": "A reaction has ΔH = +50.0 kJ and ΔS = +200. J/K. When is it spontaneous?", "c": ["Above 250 K", "Below 250 K", "At all temperatures", "At no temperature"], "e": "ΔG = ΔH − TΔS is zero when T = 50,000 J ÷ 200 J/K = 250 K. Above that temperature, TΔS is larger than ΔH and ΔG is negative."},
+{"o": 15, "q": "Bond energies in kJ/mol are H–H 436, Cl–Cl 243, and H–Cl 431. What is ΔH for H₂ + Cl₂ → 2HCl?", "c": ["−183 kJ", "+183 kJ", "+248 kJ", "−862 kJ"], "e": "Energy to break bonds: 436 + 243 = 679. Energy released forming bonds: 2 × 431 = 862. ΔH = 679 − 862 = −183 kJ."},
+{"o": 15, "q": "What is the enthalpy change (ΔH) for the reaction in the energy diagram?", "c": ["−30 kJ", "+30 kJ", "+70 kJ", "+100 kJ"], "e": "ΔH = products − reactants = 20 − 50 = −30 kJ. The 70 kJ rise from reactants to the peak is the activation energy.", "img": "profile.svg", "alt": "Energy diagram. Reactants are at 50 kilojoules, the peak is at 120 kilojoules, and products are at 20 kilojoules"},
+{"o": 15, "q": "Given C + O₂ → CO₂, ΔH = −394 kJ, and CO + ½O₂ → CO₂, ΔH = −283 kJ. What is ΔH for C + ½O₂ → CO?", "c": ["−111 kJ", "+111 kJ", "−677 kJ", "−339 kJ"], "e": "Keep the first equation and reverse the second: −394 + 283 = −111 kJ."},
+{"o": 16, "q": "What is the oxidation number of manganese in KMnO₄?", "c": ["+7", "+2", "+4", "+8"], "e": "Potassium is +1 and four oxygens total −8. The sum must be zero, so manganese is +7."},
+{"o": 16, "q": "The diagram shows a spoon being plated with silver. What happens at the spoon?", "c": ["Ag⁺ ions gain electrons and form silver metal.", "Silver metal loses electrons and forms Ag⁺ ions.", "Ag⁺ ions lose electrons and form silver metal.", "Nitrate ions gain electrons and coat the spoon."], "e": "The spoon is connected to the negative terminal, so it is the cathode. Reduction happens there: Ag⁺ + e⁻ → Ag.", "img": "plating.svg", "alt": "Electroplating cell. A silver bar is connected to the positive terminal of a battery and a spoon is connected to the negative terminal. Both sit in a silver nitrate solution"},
+{"o": 16, "q": "Standard reduction potentials are Ag⁺/Ag = +0.80 V and Ni²⁺/Ni = −0.26 V. What is the standard potential of a voltaic cell made from these half-cells?", "c": ["1.06 V", "0.54 V", "1.34 V", "1.86 V"], "e": "E°cell = E°cathode − E°anode = 0.80 − (−0.26) = 1.06 V. Potentials are not multiplied by the number of electrons."}
+];
+const AREAS=[['Periodic properties',[1,2]],['Chemical structure and reactions',[3,4,5,6,7]],['Substances, mixtures, and solutions',[8,9]],['Forces and interactions',[10,11,12]],['Energy in chemical systems',[13,14,15,16]]];
+const OBJ={"1": "Atomic structure", "2": "Periodic trends", "3": "Naming and structure", "4": "Chemical bonding", "5": "Physical and chemical changes", "6": "Types of reactions", "7": "Stoichiometry", "8": "Moles and formulas", "9": "Solutions, acids, and bases", "10": "Gases and phase changes", "11": "Intermolecular forces", "12": "Equilibrium", "13": "Reaction rates", "14": "Thermodynamics", "15": "Energy in reactions", "16": "Redox and electrochemistry"};
+const ICON={menu:'M4 6h16M4 12h16M4 18h16',x:'M6 6l12 12M18 6L6 18',home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',rev:'M4 12a8 8 0 1 0 3-6.2M4 4v5h5',play:'M7 4l12 8-12 8z',moon:'M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10z',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19',file:'M6 3h8l5 5v13H6zM14 3v5h5M12 18v-6M9.5 14.5L12 12l2.5 2.5',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',bolt:'M13 3L5 14h6l-1 7 8-11h-6z',pen:'M4 20l1-4L16 5l3 3L8 19z',link:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6'};
+const ico=n=>`<svg class="i" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* H₂O or 10⁻³ typed with small characters becomes real sub- and superscripts */
+const chem=s=>esc(s).replace(/[₀-₉₊₋]+/g,m=>'<sub>'+m.replace(/./g,c=>'0123456789+−'['₀₁₂₃₄₅₆₇₈₉₊₋'.indexOf(c)])+'</sub>').replace(/[⁰¹²³⁴-⁹⁺⁻]+/g,m=>'<sup>'+m.replace(/./g,c=>'0123456789+−'['⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻'.indexOf(c)])+'</sup>');
+
+/* ---------- saved state ---------- */
+const KEY='te67-v1';let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+S=Object.assign({bank:'pub',stats:{},sess:{},view:{v:'home'},essay:{}},S);
+let warned=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned){warned=true;toast('This browser is not saving progress. Private mode can cause this.')}}}
+let tT;function toast(m){$('#toast').textContent=m;$('#toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('#toast').classList.remove('on'),3500)}
+
+/* ---------- question banks ---------- */
+const BANK={pub:[],mtel:[]},ALL={};let WRITING=[],IMGS={};
+PUBLIC.forEach((q,i)=>{const o={id:'p'+(i+1),n:i+1,o:q.o,a:0,c:q.c.map(chem),e:'<p>'+chem(q.e)+'</p>',q:'<p>'+chem(q.q)+'</p>'};
+ if(q.img)o.q=`<img src="images/${esc(q.img)}" alt="${esc(q.alt||'')}">`+o.q;BANK.pub.push(o);ALL[o.id]=o});
+function cleanHTML(h){const d=new DOMParser().parseFromString(h,'text/html'),ok='P STRONG B EM I TABLE THEAD TBODY TR TD TH IMG SUB SUP UL OL LI BR U'.split(' ');
+ [...d.body.querySelectorAll('*')].forEach(e=>{if(/^(SCRIPT|STYLE|IFRAME|OBJECT|SVG)$/i.test(e.tagName))return e.remove();
+  if(!ok.includes(e.tagName))return e.replaceWith(...e.childNodes);
+  let src='',alt='';if(e.tagName=='IMG'){src=IMGS[(e.getAttribute('src')||'').replace('pack:','')]||'';alt=e.getAttribute('alt')||''}
+  [...e.attributes].forEach(a=>{if(!/^(col|row)span$/.test(a.name))e.removeAttribute(a.name)});
+  if(e.tagName=='IMG'){if(/^data:image\/(png|jpeg|gif|webp);/.test(src))e.src=src;e.alt=alt}});return d.body.innerHTML}
+function usePack(p){IMGS=p.images||{};BANK.mtel=p.questions.map(q=>{const o={id:'m'+(+q.n),n:+q.n,o:+q.o,a:+q.a,c:q.c.map(cleanHTML),e:'<p>'+cleanHTML(q.e)+'</p>',q:cleanHTML(q.q)};ALL[o.id]=o;return o});
+ WRITING=(p.writing||[]).map(w=>({n:+w.n,q:cleanHTML(w.q)}))}
+const db=()=>new Promise((y,n)=>{const r=indexedDB.open('te67',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
+async function dbDo(mode,f){const d=await db();return new Promise((y,n)=>{const t=d.transaction('kv',mode),r=f(t.objectStore('kv'));t.oncomplete=()=>y(r.result);t.onerror=()=>n(t.error)})}
+async function importPack(f){let p;try{p=JSON.parse(await f.text());if(p.kind!='te67-pack'||!Array.isArray(p.questions))throw 0;usePack(p)}catch(e){return toast('That file is not a question pack. Choose the .json pack file.')}
+ let kept=true;try{await dbDo('readwrite',s=>s.put(p,'pack'))}catch(e){kept=false}
+ S.bank='mtel';go({v:'home'});toast(kept?`Added ${BANK.mtel.length} questions on this device.`:`Added ${BANK.mtel.length} questions for this visit only.`)}
+
+/* ---------- study logic ---------- */
+const bank=()=>BANK[S.bank].length?BANK[S.bank]:BANK.pub,bk=()=>BANK[S.bank].length?S.bank:'pub';
+const st=id=>S.stats[id];
+const missed=()=>bank().filter(q=>st(q.id)?.miss);
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function record(id,ok){const s=S.stats[id]||(S.stats[id]={r:0,w:0,k:0,miss:0,t:0});s.t=Date.now();s.last=ok?1:0;
+ if(ok){s.r++;s.k++;if(s.miss&&s.k>=2){s.miss=0;return 'clear'}}else{s.w++;s.k=0;s.miss=1}}
+function start(mode,arg,fresh){const k=bk()+':'+mode+(arg?':'+arg:'');let s=S.sess[k];
+ const over=s&&Object.keys(s.ans).length>=s.q.length;
+ if(!s||fresh||over||mode=='rev'||mode=='quick'){let q,label;
+  if(mode=='all'){q=bank();label='All questions'}
+  if(mode=='obj'){q=bank().filter(x=>x.o==arg);label=OBJ[arg]}
+  if(mode=='quick'){const w=x=>{const s=st(x.id);return (s?(s.miss?1:2):0)+Math.random()*.9};q=[...bank()].map(x=>[w(x),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);q=shuf(q);label='Quick 10'}
+  if(mode=='rev'){/* most-missed first, then the ones not seen for longest */
+   q=missed().sort((a,b)=>(st(b.id).w-st(b.id).k)-(st(a.id).w-st(a.id).k)||st(a.id).t-st(b.id).t);label='Smart review'}
+  if(!q.length)return go({v:'home'});
+  S.sess[k]={q:q.map(x=>x.id),ans:{},p:0,label,mode,arg}}
+ go({v:'quiz',k})}
+function go(v){S.view=v;save();render();scrollTo(0,0)}
+const sess=()=>S.sess[S.view.k];
+
+/* ---------- screens ---------- */
+let order=[],retry=false,busy=false;
+function render(){
+ const d=document.documentElement.dataset.theme=='dark';$('#bDark').innerHTML=ico(d?'sun':'moon');$('#bDark').setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');
+ document.querySelector('meta[name=theme-color]').content=d?'#0c1d2f':'#edf1f4';
+ const v=S.view.v;if(v=='quiz'){const s=sess();if(!s||s.q.some(i=>!ALL[i])){S.view={v:'home'};return render()}return s.p>=s.q.length?results():quiz()}
+ if(v=='write'&&WRITING.length)return writing();home()}
+function home(){$('#ttl').textContent='Chemistry 67';
+ const B=bank(),seen=B.filter(q=>st(q.id)),right=seen.filter(q=>st(q.id).last),m=missed().length,a=S.sess[bk()+':all'],n=a?Object.keys(a.ans).length:0,mid=a&&n&&n<a.q.length;
+ app.innerHTML=`<h1>MTEL Chemistry study</h1>
+ ${BANK.mtel.length?`<div class="seg" role="group" aria-label="Question set"><button data-bank="pub" aria-pressed="${bk()=='pub'}">Study set (${BANK.pub.length})</button><button data-bank="mtel" aria-pressed="${bk()=='mtel'}">Official test (${BANK.mtel.length})</button></div>`:''}
+ <div class="stats"><div><strong>${seen.length}/${B.length}</strong><span>tried</span></div><div><strong>${seen.length?Math.round(right.length/seen.length*100)+'%':'–'}</strong><span>right last time</span></div><div><strong>${m}</strong><span>to review</span></div></div>
+ <div class="stack"><button class="act pri" data-go="all">${ico('play')}<span><strong>${mid?'Continue':'Start all questions'}</strong><small>${mid?`Question ${Math.min(a.p+1,a.q.length)} of ${a.q.length}`:`${B.length} questions in order`}</small></span></button>
+ <div class="two"><button class="act ${m?'rev':''}" data-go="rev" ${m?'':'disabled'}>${ico('rev')}<span><strong>Smart review</strong><small>${m?`${m} missed ${m==1?'question':'questions'}, hardest first`:'Questions you miss will collect here'}</small></span></button>
+ <button class="act" data-go="quick">${ico('bolt')}<span><strong>Quick 10</strong><small>New questions first</small></span></button></div>
+ ${bk()=='mtel'&&WRITING.length?`<button class="act" data-go="write">${ico('pen')}<span><strong>Open response</strong><small>${WRITING.length} writing prompts</small></span></button>`:''}</div>
+ <h2 style="margin-top:30px">Practice by topic</h2><div class="topics">${AREAS.map(([t,os])=>`<h3>${t}</h3>`+os.map(o=>{const q=B.filter(x=>x.o==o);if(!q.length)return'';const g=q.filter(x=>st(x.id)?.last).length,b=q.filter(x=>st(x.id)&&!st(x.id).last).length;
+  return `<button class="tp" data-obj="${o}"><span>${OBJ[o]}</span><span class="n">${g}/${q.length} right</span><span class="m" aria-hidden="true"><i style="width:${g/q.length*100}%"></i><u style="width:${b/q.length*100}%"></u></span></button>`}).join('')).join('')}</div>`}
+const wrapFigs=h=>{const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('img').forEach(i=>{const b=document.createElement('button');b.className='fig';b.type='button';b.setAttribute('aria-label','Enlarge figure. '+i.alt);i.draggable=false;const p=i.parentElement;i.replaceWith(b);b.append(i);if(p.tagName=='P'&&!p.textContent.trim())p.replaceWith(b)});return d.innerHTML};
+const L='ABCDEFGH';
+/* Explanations may mention choices by letter, so letters follow the shuffle. */
+const letters=h=>h.replace(/\{\{([A-H])\}\}/g,(_,c)=>L[order.indexOf(L.indexOf(c))]);
+function quiz(){const s=sess();$('#ttl').textContent=s.label;order=shuf(ALL[s.q[s.p]].c.map((_,i)=>i));retry=false;
+ app.innerHTML=`<div class="pg"><i></i></div><div id="stage"><article class="card" id="card"></article></div><p class="hint" id="hint"></p><nav class="nav" aria-label="Questions"><button class="btn" id="prev">Back</button><button class="btn" id="next"></button></nav>`;draw()}
+function draw(){const s=sess(),q=ALL[s.q[s.p]],a=retry?undefined:s.ans[s.p],done=a!==undefined,x=st(q.id);
+ $('.pg i').style.width=Object.keys(s.ans).length/s.q.length*100+'%';
+ $('#card').innerHTML=`<div class="tb"><div>${s.p+1} of ${s.q.length}</div><div>${OBJ[q.o]}</div>${x?.miss?'<div class="miss">In review</div>':""}</div>
+ <div class="in"><div class="q">${letters(wrapFigs(q.q))}</div><div class="opts">${order.map((c,i)=>{const ok=done&&c==q.a,no=done&&c==a&&c!=q.a;
+  return `<button class="op ${ok?'ok':no?'no':''}" data-c="${c}" ${done?'aria-disabled="true"':''}><span class="k">${L[i]}</span><span class="x">${letters(q.c[c])}</span>${ok?'<span class="s">Correct</span>':no?'<span class="s">Your answer</span>':''}</button>`}).join('')}</div>
+ ${done?`<div class="why ${a==q.a?'g':'b'}"><h2>${a==q.a?'Correct':'Not quite'}</h2>${letters(wrapFigs(q.e))}<button class="btn" id="again">Try it again</button></div>`:''}</div>`;
+ $('#prev').disabled=!s.p;const nx=$('#next');nx.textContent=s.p==s.q.length-1?'See results':done?'Next':'Skip';nx.classList.toggle('pri',done);
+ $('#hint').textContent=done?'':'Tap an answer. Swipe left for the next question or right to go back.'}
+function answer(c){const s=sess(),q=ALL[s.q[s.p]];if(s.ans[s.p]!==undefined&&!retry)return;const ok=c==q.a;
+ if(retry){/* practice only: the first try is what counts */const keep=s.ans[s.p];s.ans[s.p]=c;retry=false;draw();s.ans[s.p]=keep;toast(ok?'Right this time. Your first try is the one that counts.':'Not yet. Read the explanation and try again.')}
+ else{s.ans[s.p]=c;const r=record(q.id,ok);if(!ok&&s.mode=='rev'&&!s.q.slice(s.p+1).includes(q.id))s.q.push(q.id);save();draw();if(r=='clear')toast('Right twice in a row. Removed from review.')}
+ $('#live').textContent=ok?'Correct':'Not quite. See the explanation.';
+ if($('.why').getBoundingClientRect().top>innerHeight-150)$('.why').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function move(d){const s=sess();if(busy||!s||s.p+d<0||s.p>=s.q.length)return snap();busy=true;const c=$('#card');c.style.transition='transform .16s ease-in,opacity .16s';c.style.transform=`translateX(${-d*110}%)`;c.style.opacity=0;
+ setTimeout(()=>{busy=false;if(S.view.v!='quiz')return;s.p+=d;save();render();scrollTo(0,0);const n=$('#card');if(n){n.animate?.([{transform:`translateX(${d*40}px)`,opacity:0},{transform:'none',opacity:1}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:170,easing:'ease-out'})}},165)}
+function snap(){const c=$('#card');if(c){c.style.transition='transform .18s';c.style.transform=''}}
+function results(){const s=sess(),n=Object.keys(s.ans).length,r=s.q.filter((id,i)=>s.ans[i]===ALL[id].a).length,m=missed().length,sk=s.q.length-n;$('#ttl').textContent=s.label;
+ app.innerHTML=`<h1>${sk?'You reached the end':'Finished'}</h1><div class="stats"><div><strong>${r}</strong><span>right</span></div><div><strong>${n-r}</strong><span>missed</span></div><div><strong>${sk}</strong><span>skipped</span></div></div>
+ <div class="stack">${sk?`<button class="act pri" id="skipd">${ico('play')}<span><strong>Go to skipped questions</strong><small>${sk} left to answer</small></span></button>`:''}
+ ${m?`<button class="act rev" data-go="rev">${ico('rev')}<span><strong>Smart review</strong><small>${m} missed ${m==1?'question':'questions'}. Get each one right twice in a row to clear it.</small></span></button>`:''}
+ <button class="btn" id="redo">${s.mode=='quick'?'Another quick 10':'Start this set over'}</button><button class="btn" data-go="home">Home</button></div>`}
+function writing(){$('#ttl').textContent='Open response';
+ app.innerHTML=`<div class="stack">${WRITING.map(w=>`<article class="card"><div class="tb"><div>Prompt ${w.n}</div><div>150–300 words</div><div class="wc" id="wc${w.n}"></div></div><div class="in"><div class="q">${wrapFigs(w.q)}</div><label for="t${w.n}" style="font-weight:600">Your response</label><textarea id="t${w.n}" data-w="${w.n}">${esc(S.essay[w.n]||'')}</textarea></div></article>`).join('')}<button class="btn" data-go="home">Home</button></div>`;WRITING.forEach(w=>wc(w.n))}
+const wc=n=>{const c=((S.essay[n]||'').trim().match(/\S+/g)||[]).length;$('#wc'+n).textContent=c+(c==1?' word':' words')};
+
+/* ---------- menu, reset, dark mode ---------- */
+function menu(){const m=missed().length,d=document.documentElement.dataset.theme=='dark',mi=(i,t,a,c='')=>`<button class="mi ${c}" data-m="${a}">${ico(i)}${t}</button>`;
+ $('#menu').innerHTML=`<div class="hd"><h2>Menu</h2><button class="ic" data-m="close" aria-label="Close menu">${ico('x')}</button></div>`+mi('home','Home','home')+mi('play','All questions','all')+mi('rev','Smart review ('+m+')','rev')+mi('bolt','Quick 10','quick')+'<hr>'+mi(d?'sun':'moon',d?'Light mode':'Dark mode','dark')+mi('file',BANK.mtel.length?'Replace question pack':'Add a question pack','pack')+(BANK.mtel.length?mi('x','Remove question pack','unpack'):'')+
+ `<a class="mi" href="https://www.mtel.nesinc.com/content/PracticeTest/MA067_PracticeTest.html" target="_blank" rel="noopener">${ico('link')}Official practice test</a><hr>`+mi('trash','Reset progress','reset','red');$('#menu').showModal()}
+function ask(t,b,y,f){$('#ask').innerHTML=`<h2 id="askT">${t}</h2><p>${b}</p><div class="row"><button class="btn" id="aN">Cancel</button><button class="btn bad" id="aY">${y}</button></div>`;$('#aN').onclick=()=>$('#ask').close();$('#aY').onclick=()=>{$('#ask').close();f()};$('#ask').showModal()}
+function dark(){const t=document.documentElement.dataset.theme=='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme=t;save();
+ $('#bDark').innerHTML=ico(t=='dark'?'sun':'moon');$('#bDark').setAttribute('aria-label',t=='dark'?'Switch to light mode':'Switch to dark mode');document.querySelector('meta[name=theme-color]').content=t=='dark'?'#0c1d2f':'#edf1f4'}
+const act={home:()=>go({v:'home'}),all:()=>start('all'),quick:()=>start('quick'),write:()=>go({v:'write'}),dark,pack:()=>$('#file').click(),close(){},
+ rev:()=>missed().length?start('rev'):toast('Nothing to review yet. Questions you miss will collect here.'),
+ reset:()=>ask('Reset all progress?','This clears your answers, scores, review list, and written responses on this device. It cannot be undone.','Reset progress',()=>{S={bank:S.bank,theme:S.theme,stats:{},sess:{},essay:{},view:{v:'home'}};go(S.view);toast('Progress reset.')}),
+ unpack:()=>ask('Remove the question pack?','The questions are removed from this device. You can add the file again later.','Remove pack',async()=>{BANK.mtel=[];WRITING=[];S.bank='pub';try{await dbDo('readwrite',s=>s.delete('pack'))}catch(e){}go({v:'home'})})};
+$('#bMenu').onclick=menu;$('#bDark').onclick=dark;
+$('#menu').onclick=e=>{if(e.target==$('#menu')){const r=$('#menu').getBoundingClientRect();if(e.clientX>r.right)$('#menu').close();return}const b=e.target.closest('[data-m]');if(b){$('#menu').close();act[b.dataset.m]()}};
+$('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importPack(f)};
+$('#zoom').onclick=e=>{if(e.target.tagName!='IMG')$('#zoom').close()};
+let drag=null,moved=false;
+app.addEventListener('click',e=>{if(moved){moved=false;e.preventDefault();return}const t=e.target.closest('button');if(!t)return;
+ if(t.classList.contains('fig')){$('#zoom').innerHTML=`<button class="ic" aria-label="Close figure">${ico('x')}</button>`;$('#zoom').append(t.querySelector('img').cloneNode());return $('#zoom').showModal()}
+ if(t.dataset.go)return act[t.dataset.go]();if(t.dataset.obj)return start('obj',t.dataset.obj);if(t.dataset.bank){S.bank=t.dataset.bank;save();return render()}
+ if(t.dataset.c)return answer(+t.dataset.c);
+ if(t.id=='next')return move(1);if(t.id=='prev')return move(-1);
+ if(t.id=='again'){retry=true;order=shuf(order);draw();return $('#card').scrollIntoView({block:'start'}),scrollBy(0,-80)}
+ if(t.id=='redo'){const s=sess();return start(s.mode,s.arg,true)}
+ if(t.id=='skipd'){const s=sess();s.p=s.q.findIndex((_,i)=>s.ans[i]===undefined);save();render();scrollTo(0,0)}});
+app.addEventListener('input',e=>{const n=e.target.dataset.w;if(n){S.essay[n]=e.target.value;save();wc(n)}});
+/* swipe */
+app.addEventListener('pointerdown',e=>{moved=false;if(e.isPrimary&&e.button==0&&!busy&&e.target.closest('#card')&&S.view.v=='quiz')drag={x:e.clientX,y:e.clientY,t:Date.now(),on:false}});
+addEventListener('pointermove',e=>{if(!drag||!e.isPrimary)return;const x=e.clientX-drag.x,y=e.clientY-drag.y;
+ if(!drag.on){if(Math.abs(y)>10&&Math.abs(y)>Math.abs(x)){drag=null;return}if(Math.abs(x)<10)return;if(e.pointerType=='mouse'&&Math.abs(x)<24)return;drag.on=true;getSelection().removeAllRanges()}
+ const s=sess(),c=$('#card');c.style.transition='none';c.style.transform=`translateX(${x>0&&!s.p?x*.25:x}px)`;e.preventDefault()},{passive:false});
+addEventListener('pointerup',e=>{if(!drag||!e.isPrimary)return;const d=drag,x=e.clientX-d.x;drag=null;if(!d.on)return;moved=true;setTimeout(()=>moved=false,60);
+ Math.abs(x)>70||(Math.abs(x)>35&&Date.now()-d.t<250)?move(x<0?1:-1):snap()});
+/* stops the browser treating a swipe as a fling, which would swallow the next tap */
+app.addEventListener('touchmove',e=>{if(drag?.on&&e.cancelable)e.preventDefault()},{passive:false});
+addEventListener('pointercancel',()=>{if(drag?.on)snap();drag=null});
+addEventListener('keydown',e=>{if(S.view.v!='quiz'||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key=='ArrowRight')move(1);else if(e.key=='ArrowLeft')move(-1);else{const i='1234'.indexOf(e.key);if(i>=0&&$('#card'))$('.opts')?.children[i]?.click()}});
+(async()=>{try{const p=await Promise.race([dbDo('readonly',s=>s.get('pack')),new Promise(y=>setTimeout(y,2500))]);if(p)usePack(p)}catch(e){}render()})();
+</script>
+</body>
+</html>
